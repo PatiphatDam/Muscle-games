@@ -11,8 +11,8 @@ SIDE, SIZE, MS = 332, 460, 66  # the square cut out of the 390 px page, its size
 CLIPS = {
     'balloon-tap': ('balloon', 'tap0', '.mg-balloon-game__clue', 0, 0.55),
     'balloon-ice': ('balloon', 'ice', '.mg-sky', 1, 0.55),
-    'balloon-fire': ('balloon', 'bomb', '.mg-sky', 83, 0.6),
-    'balloon-atp': ('balloon', 'atp', '.mg-sky', 147, 0.42),
+    'balloon-fire': ('balloon', 'bomb', '.mg-sky', 28, 0.6),
+    'balloon-atp': ('balloon', 'atp', '.mg-sky', 172, 0.42),
     'memory-pic': ('memory', 'pic', '.mg-cork', 0, 0.8),
     'memory-fact': ('memory', 'fact', '.mg-cork', 0, 0.9),
     'memory-wrong': ('memory', 'wrong', '.mg-cork', 0, 0.6),

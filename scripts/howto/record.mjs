@@ -1,4 +1,4 @@
-// Records the real games being played by a drawn hand, for the how-to-play card (games/howto/*.webp).
+// Records the real games being played by a cat paw (paw.svg), for the how-to-play card (games/howto/*.webp).
 // usage: npx vite --port 5175, then: node record.mjs <balloon|memory|conveyor|diameter> <empty folder>; then clips.py
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -48,11 +48,11 @@ const HELP = `
  window.fib = (el) => el[Object.keys(el).find((k) => k.startsWith('__reactFiber'))];
  window.up = (el, p) => { for (let f = fib(el); f; f = f.return) if (f.memoizedProps && p(f.memoizedProps)) return f.memoizedProps; };
  const h = document.createElement('div'); h.id = 'hand';
- h.innerHTML = '<svg width="54" height="62" viewBox="0 0 54 62"><path d="M17 5c4 0 6 3 6 6v18l2-1c3-2 7-1 8 2 4-1 7 1 8 4 4 0 7 2 7 7v6c0 8-5 13-12 13H26c-5 0-8-3-10-6L5 38c-2-4 2-8 6-5l1 1V11c0-3 1-6 5-6z" fill="#fff6ee" stroke="#a81f28" stroke-width="3" stroke-linejoin="round"/><path d="M25 29v8M33 30v7M41 34v5" stroke="#a81f28" stroke-width="2.4" stroke-linecap="round"/></svg>';
- h.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transition:translate .5s cubic-bezier(.3,.8,.4,1),scale .12s;translate:300px 900px;filter:drop-shadow(0 3px 3px #0007);transform-origin:17px 6px';
+ h.innerHTML = ${JSON.stringify(fs.readFileSync(new URL('./paw.svg', import.meta.url), 'utf8'))};
+ h.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transition:translate .5s cubic-bezier(.3,.8,.4,1),scale .12s;translate:300px 900px;filter:drop-shadow(0 3px 3px #0007);transform-origin:25px 8px';
  document.body.append(h);
- window.hand = async (el, dy = .5) => { const r = el.getBoundingClientRect(); h.style.translate = (r.x + r.width / 2 - 17) + 'px ' + (r.y + r.height * dy - 4) + 'px'; await sleep(520); };
- window.follow = async (el, ms, dy = .4) => { const t = performance.now(); while (performance.now() - t < ms) { const r = el.getBoundingClientRect(); h.style.translate = (r.x + r.width / 2 - 17) + 'px ' + (r.y + r.height * dy - 4) + 'px'; await sleep(40); } };
+ window.hand = async (el, dy = .5) => { const r = el.getBoundingClientRect(); h.style.translate = (r.x + r.width / 2 - 25) + 'px ' + (r.y + r.height * dy - 2) + 'px'; await sleep(520); };
+ window.follow = async (el, ms, dy = .4) => { const t = performance.now(); while (performance.now() - t < ms) { const r = el.getBoundingClientRect(); h.style.translate = (r.x + r.width / 2 - 25) + 'px ' + (r.y + r.height * dy - 2) + 'px'; await sleep(40); } };
  window.press = async () => { h.style.scale = '.8'; await sleep(130); h.style.scale = '1'; };
  window.away = () => { h.style.translate = '330px 900px'; };
  window.pd = (el) => el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
@@ -96,7 +96,7 @@ const PLAY = {
     const lead = () => document.querySelector('.mg-crate--lead'), f = document.querySelector('.mg-factory').getBoundingClientRect();
     const till = async (p) => { for (let k = 0; k < 300; k++) { const r = lead()?.getBoundingClientRect(); if (r && r.x + r.width / 2 > f.x + f.width * p) return; await sleep(40); } };
     const bin = () => document.querySelector('[data-drop="bin-' + fib(lead()).memoizedProps.children.props.card.answer + '"]');
-    await till(.33); mark('read start'); await follow(lead(), 1500, .75); mark('read end');
+    await till(.33); mark('read start'); await follow(lead(), 1500, .9); mark('read end');
     mark('press start'); const b = bin(); await hand(b); await press(); b.click(); await sleep(300); away(); await sleep(1500); mark('press end');
     await till(.72); mark('fall start'); await sleep(2900); mark('fall end');
     return { factory: rect('.mg-factory'), panel: rect('.mg-panel'), all: rect('.mg-conveyor') };`, '.mg-conveyor'],
@@ -104,10 +104,10 @@ const PLAY = {
     for (let k = 0; k < 40 && !document.querySelector('.mg-zp__piece'); k++) await sleep(100);
     const tap = (el) => { for (const t of ['pointerdown', 'pointerup']) el.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true, pointerId: 1 })); el.click(); };
     const st = document.querySelector('.mg-zp__stage'); const clue = document.querySelector('.mg-zp__clue');
-    await sleep(500); mark('clue start'); await hand(clue, .75); await sleep(1700); mark('clue end');
+    await sleep(500); mark('clue start'); await hand(clue, .92); await sleep(1700); mark('clue end');
     const drag = async (id, fx, fy, end) => { const el = document.querySelector('.mg-zp__piece[data-piece="' + id + '"]'); await hand(el); await press(); const a = el.getBoundingClientRect(), b = st.getBoundingClientRect(); const x0 = a.x + a.width / 2, y0 = a.y + a.height / 2, x1 = b.x + b.width * fx, y1 = b.y + b.height * fy; const H = document.querySelector('#hand'); const o = { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1 };
       el.dispatchEvent(new PointerEvent('pointerdown', { ...o, clientX: x0, clientY: y0 })); H.style.transition = 'none';
-      for (let i = 1; i <= 24; i++) { const k = i / 24, e = k * k * (3 - 2 * k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e; for (const t of [el, window]) { t.dispatchEvent(new PointerEvent('pointermove', { ...o, clientX: x, clientY: y })); if (t === el) break; } H.style.translate = (x - 17) + 'px ' + (y - 4) + 'px'; await sleep(38); }
+      for (let i = 1; i <= 24; i++) { const k = i / 24, e = k * k * (3 - 2 * k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e; for (const t of [el, window]) { t.dispatchEvent(new PointerEvent('pointermove', { ...o, clientX: x, clientY: y })); if (t === el) break; } H.style.translate = (x - 25) + 'px ' + (y - 2) + 'px'; await sleep(38); }
       await sleep(200); el.dispatchEvent(new PointerEvent('pointerup', { ...o, clientX: x1, clientY: y1 })); H.style.transition = ''; await sleep(200); away(); await sleep(1500); };
     mark('drag start'); await drag('biceps', .42, .5); mark('drag end');
     const d = [...document.querySelectorAll('.mg-zp__piece')].find((p) => /decoy/.test(p.dataset.piece)); mark('wrong start'); await drag(d.dataset.piece, .5, .5); mark('wrong end');
