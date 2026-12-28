@@ -6,3 +6,7 @@ dist-artifact/
 .DS_Store
 Thumbs.db
 dist-pages/
+
+# rebuilt by scripts/armin/*.py
+*.blend
+*.blend1
