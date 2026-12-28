@@ -1,4 +1,4 @@
-// Records the real games being played by a cat paw (paw.svg), for the how-to-play card (games/howto/*.webp).
+// Records the real games being played by Armin's round cat hand (paw.svg), for the how-to-play card (games/howto/*.webp).
 // usage: npx vite --port 5175, then: node record.mjs <balloon|memory|conveyor|diameter> <empty folder>; then clips.py
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
